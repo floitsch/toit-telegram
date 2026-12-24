@@ -215,9 +215,14 @@ class Message:
   stringify -> string:
     if not text: return "Non-text message"
 
-    name/string := from.first_name
-    if from.last_name:
-      name = "$name $from.last_name"
+    name/string? := null
+    if from:
+      name = from.first_name
+      if from.last_name:
+        name = "$name $from.last_name"
+    else:
+      // Channel posts don't have a sender.
+      name = chat and chat.title
     return "Message: $name: $text"
 
 /**
